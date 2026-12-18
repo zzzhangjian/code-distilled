@@ -120,14 +120,14 @@
 
 ---
 
-## 三、土豆姐推荐的 40 个高杠杆专业术语（词汇即能力）
+## 三、土豆姐推荐的 39 个高杠杆专业术语（词汇即能力）
 
 - **通用 UX / 系统（12 词，2026-12-02）**：
   - 交互手感：`coyote time`（离地宽容帧）、`hitstop`（打击顿帧）、`impact frame`（高反差冲击帧）
   - 界面与感知：`perceived latency`（感知延迟）、`optimistic UI`（乐观更新+失败回滚）、`graceful degradation`（优雅降级）、`progressive disclosure`（渐进式披露）、`information scent`（信息气味/导航预测度）
   - 并发与逻辑：`liveness`（活性：好结果终将发生）、`deadlock freedom`（无死锁）、`linearizability`（线性一致性）、`vacuously true`（空真：因前提为空导致的虚假全绿测试）
 - **游戏与高质感产品进阶词（28 词，2026-12-12）**：
-  - `diegetic UI`（叙事内界面）、`input buffering`（输入缓冲）、`silhouette readability`（剪影可读性）、`sightlines`（视线引导）、`visual weenies`（视觉地标）、`the 40 second rule`（40 秒新刺激法则）、`invisible tutorial`（无形引导）、`audio ducking`（音频闪避）、`sound occlusion`（声音遮挡）、`audio prioritization`、`favor the shooter`、`bullet magnetism`、`hit confirmation`、`air strafing`、`momentum preservation`、`weight transfer`、`drift forgiveness`、`active ragdolls`、`systemic interactions`、`loot gradient`、`variable ratio rewards`、`pity timer`（保底）、`economy sink`（经济回收）、`encumbrance`、`rubber banding`、`oneshot protection`、`AI director`、`coyote time`。
+  - `diegetic UI`（叙事内界面）、`input buffering`（输入缓冲）、`silhouette readability`（剪影可读性）、`sightlines`（视线引导）、`visual weenies`（视觉地标）、`the 40 second rule`（40 秒新刺激法则）、`invisible tutorial`（无形引导）、`audio ducking`（音频闪避）、`sound occlusion`（声音遮挡）、`audio prioritization`、`favor the shooter`、`bullet magnetism`、`hit confirmation`、`air strafing`、`momentum preservation`、`weight transfer`、`drift forgiveness`、`active ragdolls`、`systemic interactions`、`loot gradient`、`variable ratio rewards`、`pity timer`（保底）、`economy sink`（经济回收）、`encumbrance`、`rubber banding`、`oneshot protection`、`AI director`。
 
 ---
 

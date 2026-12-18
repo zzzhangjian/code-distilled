@@ -10,5 +10,5 @@
    - 将入选增量归档到 `memory/poteto-evolution-log.md`（按日期分组，附原帖 URL）。
    - 按归属精准合并或覆盖更新 `skills/poteto-distilled/references/*.md`（立场变化时原地替换旧条款，不盲目堆砌）。
    - 保持 `skills/poteto-distilled/SKILL.md` 在 160 行以内，仅在出现全新一级触发场景时修改。
-   - 更新 `skills/poteto-distilled/CHANGELOG.md`（若有改动）与 `memory/poteto-evolution-state.json` 游标。
+   - 更新仓库根目录的 `CHANGELOG.md`（若有改动）与 `memory/poteto-evolution-state.json` 游标。
 5. **结构自检与简报**：检查 YAML frontmatter、所有引用路径与 `unslop` 红线（无破折号 `—`、无 AI 装腔词）。若今日有实质进化，用简明中文汇报「新增信源 → 入选条目 → 修改了哪些文件与关键变化（附原帖链接）」；若无高信号更新，直接一句话汇报「今日巡检无高信号新增，游标已更新，Skill 保持精简」。

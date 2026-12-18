@@ -62,7 +62,7 @@ description: >-
 - 删掉手写的一长串步骤/Skill 顺序。
 - 删掉先入为主的归因猜测（先让 AI 复述或查证，再说你的直觉）。
 
-详细模板、24 原则点名词典、40 个专业词汇表见 `references/prompt-patterns.md`。
+详细模板、24 原则点名词典、39 个专业词汇表见 `references/prompt-patterns.md`。
 
 ---
 
