@@ -35,7 +35,7 @@
 | 语言 | 未用导出 / 文件 / 依赖 | 死代码与不可达 | 冗余写法 lint | 重复块 |
 |---|---|---|---|---|
 | JS / TS | `npx knip`（exports、files、dependencies、types 一次出）；`npx ts-prune` 只看导出 | 覆盖率报告里 0% 的文件（`c8` / istanbul） | `eslint` 的 `no-unused-vars`、`no-dead-store`、`@typescript-eslint/no-unused-vars`、`@typescript-eslint/no-unnecessary-condition`（恒真条件直接对应 T1） | `npx jscpd --min-lines 8 --min-tokens 60` |
-| Python | `vulture . --min-confidence 80`；依赖用 `deptry` | `coverage report --show-missing` 里 0% 的文件 | `ruff check --select F401,F841,F811,ERA,ARG`（ERA 抓注释掉的代码，ARG 抓没用的参数） | `pylint --disable=all --enable=duplicate-code`；`jscpd` |
+| Python | `vulture .`（未用函数 / 类 / 方法 / 变量的置信度只有 60%，加 `--min-confidence 80` 会把它们整类滤掉；降噪用 `--ignore-names` 或 whitelist）；依赖用 `deptry` | `coverage report --show-missing` 里 0% 的文件 | `ruff check --select F401,F841,F811,ERA,ARG`（ERA 抓注释掉的代码，ARG 抓没用的参数） | `pylint --disable=all --enable=duplicate-code`；`jscpd` |
 | Go | `go mod tidy` 后看 diff 判依赖；`deadcode -test ./...` 找不可达函数 | `deadcode`、`go vet` | `staticcheck`（`U1000` 未用代码） | `dupl` |
 | Rust | `cargo machete` 查未用依赖（`cargo udeps` 需 nightly） | `cargo build` 自带 `dead_code` / `unused_imports` 警告 | `cargo clippy` | `jscpd` |
 | Java / Kotlin | IDE 的「Unused declaration」检查；依赖用 Gradle `dependency-analysis` 插件 | 同左 + `./gradlew lint` | `detekt` / `ktlint` 的 `UnusedPrivateMember`、ErrorProne | PMD CPD |
@@ -44,11 +44,11 @@
 
 ## 三、证明「零引用」的搜索模板
 
-搜不到不等于没有。对每个候选符号至少跑这几类搜索（`rg` 为例，排除 `node_modules`、`dist`、`vendor` 和生成目录）：
+搜不到不等于没有。对每个候选符号至少跑这几类搜索（`rg` 为例：加 `--hidden` 才会搜 `.github/`、`.husky/` 和点文件，用 `--glob '!.git'` 排除 `.git`，同时排除 `node_modules`、`dist`、`vendor` 和生成目录）：
 
-1. **代码引用**：`rg -n '\bNAME\b' --glob '!node_modules' --glob '!dist'`，逐处看是定义、调用还是只是字符串。
-2. **字符串与配置引用**：`rg -n "['\"]NAME['\"]"`，覆盖路由表、依赖注入容器、`getattr(obj, "name")`、动态 `import(name)`、反射 `Class.forName`、命令行注册表。
-3. **非代码文件**：`rg -n 'NAME' --glob '*.{yml,yaml,toml,json,xml,ini,env,md,html}'`，覆盖 CI、IaC、模板和文档（文档里的用法示例算不算引用，由用户定）。
+1. **代码引用**：`rg -n '\bNAME\b' --hidden --glob '!.git' --glob '!node_modules' --glob '!dist'`，逐处看是定义、调用还是只是字符串。
+2. **字符串与配置引用**：`rg -n --hidden --glob '!.git' "['\"]NAME['\"]"`，覆盖路由表、依赖注入容器、`getattr(obj, "name")`、动态 `import(name)`、反射 `Class.forName`、命令行注册表。
+3. **非代码文件**：`rg -n --hidden --glob '!.git' 'NAME' --glob '*.{yml,yaml,toml,json,xml,ini,env,md,html}'`，覆盖 CI、IaC、模板和文档（文档里的用法示例算不算引用，由用户定）。
 4. **接口隐式实现**（Go / TS 结构类型）：方法名搜不到调用，但可能满足某个 interface。把接口方法列出来比对：`rg -n 'interface \{' -A 20 <dir>`。拿不准就降到 T3。
 5. **入口与注册表**：`main`、`init`、`TestXxx`、`__main__`、`[project.scripts]`、`setup.py` 的 `entry_points`、`package.json` 的 `bin` / `exports` / lifecycle scripts。出现在这些地方的名字一律 T3。
 
@@ -62,7 +62,7 @@
 | 库的公共导出 | 外部消费者不可见 | 一律 T3，除非 `package.json` 标了 `private: true` |
 | 插件 / 钩子 / 事件监听 | 通过字符串或注册表挂载 | 搜注册表 |
 | `@types/*`、`eslint-config-*`、PostCSS / Tailwind 插件、`husky`、`lint-staged`、babel 插件 | 按名字被配置文件引用 | 删依赖前先搜配置 |
-| 仅被测试使用的导出 | 工具把测试当独立入口 | 测试只读：降为 T3，或只删 `export` 关键字保留函数 |
+| 仅被测试使用的导出 | 工具把测试当独立入口 | 测试只读：函数和它的测试一起列 T3，由用户决定；别只删 `export` 关键字，测试里的 import 会直接报错 |
 | 副作用导入 `import './polyfill'` | 看起来没人用 | 查模块顶层副作用 |
 
 ## 五、依赖清理

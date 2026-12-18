@@ -1,0 +1,11 @@
+# Python bytecode (generated when scripts/check_skills.py gets imported as a module)
+__pycache__/
+*.py[cod]
+
+# Per-installation runtime state written by the daily evolution bot (bot/daily-evolution-prompt.md)
+memory/
+
+# Local artifacts that must never be committed
+.env
+node_modules/
+.DS_Store

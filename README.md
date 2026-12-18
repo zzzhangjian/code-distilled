@@ -34,14 +34,21 @@
 
 ---
 
-## 配套技能（与本技能并存，互不依赖）
+## 配套技能（可各自独立安装，装齐后联动）
 
 | 技能 | 解决什么 | 入口 |
 |---|---|---|
 | [`slop-code-cleanup`](./skills/slop-code-cleanup/SKILL.md) | 清理 AI 生成的垃圾代码：死代码、调试残留、复述注释、防御式兜底、过度抽象、重复实现、过期兼容层、未用依赖、臃肿规则文件。先量化基线，再按 T0 到 T3 风险分级逐批清理，每批单独可回滚，交付前后对照表与真实命令输出；测试与公共 API 默认只读 | `skills/slop-code-cleanup/` |
 | [`code-review`](./skills/code-review/SKILL.md) | 审查 PR / 分支 diff / 未提交改动：先核对基线、成文规则与改动意图再读 diff，按正确性、接口契约、错误路径、并发生命周期、安全、测试强度排优先级，结论分 P0 到 P3 四级，每条带「缺陷 · 位置 · 影响 · 证据」 | `skills/code-review/` |
 
-两者与 poteto-distilled 同一套纪律：结论必须附真实证据，能被 lint / 类型 / 测试卡死的事不写成文字嘱咐。评审中发现的 slop 类问题由 `code-review` 归并成一条清单，交给 `slop-code-cleanup` 出完整分级报告。
+两者与 poteto-distilled 同一套纪律：结论必须附真实证据，能被 lint / 类型 / 测试卡死的事不写成文字嘱咐。评审中发现的 slop 类问题由 `code-review` 归并成一条清单，交给 `slop-code-cleanup` 出完整分级报告；没装 `slop-code-cleanup` 时，`code-review` 把这份清单按 P2 并入报告并注明未分级。
+
+## 结构自检
+
+```bash
+python3 scripts/check_skills.py           # frontmatter、引用路径、160 行红线、文档链接，有问题即失败
+python3 scripts/check_skills.py --strict  # 正文破折号、未被引用的 references 也算失败；本仓库保留的原有内容含破折号，strict 目前必然失败
+```
 
 ---
 
@@ -50,18 +57,18 @@
 ### 方式 1：用通用 Skills CLI 一行安装（推荐，支持 Antigravity / Claude Code / Codex / Cursor / Hermes 等）
 
 ```bash
-npx skills add DeaglePC/poteto-distilled
+npx skills add zzzhangjian/code-distilled
 ```
 
-或全局安装到所有已检测 Agent：
+仓库里有三个技能，CLI 会让你勾选要装的（`poteto-distilled`、`slop-code-cleanup`、`code-review`）。或全局安装到所有已检测 Agent：
 
 ```bash
-npx skills add DeaglePC/poteto-distilled -g --all
+npx skills add zzzhangjian/code-distilled -g --all
 ```
 
 ### 方式 2：手动复制到你的技能目录
 
-将 [`skills/poteto-distilled/`](./skills/poteto-distilled/) 整个目录复制到你的 Agent 技能文件夹：
+将 [`skills/`](./skills/) 下的技能目录（`poteto-distilled/`、`slop-code-cleanup/`、`code-review/`，可任选）复制到你的 Agent 技能文件夹，以 `poteto-distilled` 为例：
 
 - **Orca Bot**：`~/.orca/bots/<bot-name>/skills/poteto-distilled/`
 - **Claude Code**：`~/.claude/skills/poteto-distilled/` 或 `.claude/skills/poteto-distilled/`
@@ -74,13 +81,13 @@ npx skills add DeaglePC/poteto-distilled -g --all
 把下面整段直接复制发给你的 **Orca Bot / AI Agent**，它会自动完成技能安装、下载头像、发起新建 `poteto` Bot 卡片，并配置每日定时增量抓取与 Skill 自动进化：
 
 ```text
-请帮我安装开源技能 poteto-distilled，并专门为我创建一个会自动进化的「土豆姐（poteto）」Orca Bot。按下面步骤执行并逐项验证：
+请帮我安装开源技能 poteto-distilled 及其两个配套技能 slop-code-cleanup、code-review，并专门为我创建一个会自动进化的「土豆姐（poteto）」Orca Bot。按下面步骤执行并逐项验证：
 
-1. 安装技能：从 https://github.com/DeaglePC/poteto-distilled 拉取 skills/poteto-distilled/（含 SKILL.md 和全部 references/*.md），安装到我当前 Agent 的个人技能目录（以及新建 poteto Bot 的 skills/poteto-distilled/ 目录）。
+1. 安装技能：从 https://github.com/zzzhangjian/code-distilled 拉取 skills/ 下的三个技能目录 poteto-distilled/、slop-code-cleanup/、code-review/（各含 SKILL.md 和全部 references/*.md），安装到我当前 Agent 的个人技能目录（以及新建 poteto Bot 的 skills/ 目录）。
 2. 下载头像：从 https://x.com/poteto/photo（或 @poteto 当前公开 X 头像，备用 https://github.com/poteto.png）下载一份高清本地图片保存为 poteto-avatar.png，并把路径告诉我（如果 Orca 需要我在界面上点一下上传头像，请直接把本地图片路径给我）。
 3. 创建土豆姐 Orca Bot：
-   - 若环境是 Orca，请调用 `orca bot create --offer --name 'poteto' --purpose '土豆姐（@poteto）方法论分身：帮我写高杠杆提示词、按土豆姐真实 X 语感写中英文文案去 AI 味，并每日增量抓取最新动态自动进化 Skill。'`（并参考仓库里的 bot/SOUL.md 补全职责边界）。
-   - 等我点击 Create bot 确认后，把仓库里的 bot/SOUL.md 写入该 Bot，并将 poteto-distilled 技能装配到该 Bot 的 skills/ 目录。
+   - 若环境是 Orca，请调用 `orca bot create --offer --name 'poteto' --purpose '土豆姐（@poteto）方法论分身：帮我写高杠杆提示词、按土豆姐真实 X 语感写中英文文案去 AI 味、清理垃圾代码并评审 PR，并每日增量抓取最新动态自动进化 Skill。'`（并参考仓库里的 bot/SOUL.md 补全职责边界）。
+   - 等我点击 Create bot 确认后，把仓库里的 bot/SOUL.md 写入该 Bot，并将 poteto-distilled、slop-code-cleanup、code-review 三个技能装配到该 Bot 的 skills/ 目录。
 4. 开启每日增量进化定时任务：
    - 先运行 `orca automations trigger-options --bot poteto`，再创建一条每天早上 09:00（本地时间）运行的定时任务：`orca automations create --bot poteto --name '土豆姐 Skill 每日增量进化' --trigger '0 9 * * *' --runs-in new`，提示词直接使用仓库里的 bot/daily-evolution-prompt.md。
    - 初始化 `memory/poteto-evolution-state.json` 游标，确保以后只抓增量、严格按 evolution-protocol.md 防膨胀更新，不把 SKILL.md 越写越肿。
@@ -142,8 +149,8 @@ poteto-distilled/
 
 ## English Summary
 
-**`poteto-distilled`** distills Lauren Tan's (`@poteto`) AI prompting methodology, `pstack` engineering discipline, and authentic X writing voice (quantified from 250 real `@poteto` X posts) into a lean, modular agent skill plus a self-evolving Orca Bot blueprint.
+**`poteto-distilled`** distills Lauren Tan's (`@poteto`) AI prompting methodology, `pstack` engineering discipline, and authentic X writing voice (quantified from 250 real `@poteto` X posts) into a lean, modular agent skill plus a self-evolving Orca Bot blueprint. Two companion skills ship alongside and install independently: `slop-code-cleanup` (risk-tiered cleanup of AI-generated slop, T0 to T3, with baseline metrics and evidence-backed reports) and `code-review` (intent-first PR review with P0 to P3 severities). `scripts/check_skills.py` self-checks the skill structure.
 
-- **Install:** `npx skills add DeaglePC/poteto-distilled`
+- **Install:** `npx skills add zzzhangjian/code-distilled` (hosts three skills; the CLI asks which to install)
 - **Modes:** (A) Prompt architect & clinic (`in-your-own-words`, `reframe`, `sharpen`, delusional 100x prompts with verification guardrails, speedpainting max-entropy prototyping, overnight contracts, 24 steering principles); (B) `@poteto` X voice writing & `unslop` editing (English & Chinese); (C) 7-layer deterministic harness & agent management; (D) Daily incremental self-evolution protocol with anti-bloat caps.
 - **License:** MIT. Unofficial community distillation; credit for original methodologies belongs to Lauren Tan (`@poteto`).

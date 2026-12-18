@@ -99,7 +99,7 @@ try {
 ## 5. 冗余写法（T1）
 
 - 认：`x ? true : false`；`if (c) return true else return false`；`const r = await f(); return r`；多余的 `await`；多余的类型断言；只为改名的中间变量；能用查表替代的长 `if-else` 链。
-- 改：就地简化，签名不变。
+- 改：就地简化，签名不变。查表用 `Map` 或 `Object.hasOwn` 取值，别写 `表[key] ?? 默认`：`'constructor'` 这类原型键会命中继承属性，返回的不是默认值。
 - 证据：类型检查 + 相关测试。长条件链只有在每个分支都有测试覆盖时才改查表，否则降到 T2。
 
 ```ts
@@ -123,8 +123,8 @@ function label(status: string) {
 }
 
 // after
-const LABELS: Record<string, string> = { draft: '草稿', review: '审核中', live: '已上线' }
-const label = (status: string) => LABELS[status] ?? '未知'
+const LABELS = new Map([['draft', '草稿'], ['review', '审核中'], ['live', '已上线']])
+const label = (status: string) => LABELS.get(status) ?? '未知'
 ```
 
 ```python
