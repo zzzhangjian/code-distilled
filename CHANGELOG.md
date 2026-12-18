@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 · 2026-12-19
+
+- Added two standalone companion skills under `skills/`: `slop-code-cleanup` (risk-tiered T0-T3 AI slop cleanup with baseline metrics, per-batch verification and evidence-backed before/after reports) and `code-review` (PR review workflow: intent-first diff reading, P0-P3 severities, findings as defect/location/impact/evidence).
+- Added `scripts/check_skills.py`, a structural self-check for all skills (frontmatter, reference paths, 160-line cap, stray dashes, doc links).
+- Fixes: daily-evolution-prompt CHANGELOG path, SOUL headcount (now four duties), duplicated `coyote time` term (40 to 39), hardcoded SKILL.md line count and miscounted unslop rules (33 to 27) in README; evolution protocol and bot SOUL now cover the new skills.
+
 ## v1.0.0 · 2026-12-17
 
 - Initial release of `poteto-distilled` (4 modes: Prompt Architect, X Voice & Unslop, Harness & Agent Management, Daily Incremental Evolution).

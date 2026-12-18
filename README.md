@@ -23,14 +23,25 @@
 
 ## 核心能力（4 大模式）
 
-主文件 [`skills/poteto-distilled/SKILL.md`](./skills/poteto-distilled/SKILL.md) 仅 113 行，严格按需加载 5 份模块化参考文档，避免挤占上下文窗口：
+主文件 [`skills/poteto-distilled/SKILL.md`](./skills/poteto-distilled/SKILL.md) 严格按需加载 5 份模块化参考文档，避免挤占上下文窗口：
 
 | 模式 | 解决什么问题 | 核心参考文档 |
 |---|---|---|
-| **模式 A：提示词设计与诊断** | 需求模糊、AI 理解歪、改得太保守、设计千篇一律、假完成/假提速、规则越写越厚、睡前跑通宵任务 | [`prompt-patterns.md`](./skills/poteto-distilled/references/prompt-patterns.md)<br>（12 大中英模板 + 24 原则点名词典 + 40 专业词 + 14 踩坑） |
-| **模式 B：X 风格写作与去 AI 味** | 写土豆姐风格中/英文 X 推文、工具分享、反共识短评、Demo 晒货、互动回复，彻底洗掉 AI 腔 | [`x-voice-playbook.md`](./skills/poteto-distilled/references/x-voice-playbook.md) + [`unslop-and-writing-rules.md`](./skills/poteto-distilled/references/unslop-and-writing-rules.md)<br>（N=250 量化语言指纹 + 6 推文原型 + 中英去翻译腔对照 + 33 条去味规则） |
+| **模式 A：提示词设计与诊断** | 需求模糊、AI 理解歪、改得太保守、设计千篇一律、假完成/假提速、规则越写越厚、睡前跑通宵任务 | [`prompt-patterns.md`](./skills/poteto-distilled/references/prompt-patterns.md)<br>（12 大中英模板 + 24 原则点名词典 + 39 专业词 + 14 踩坑） |
+| **模式 B：X 风格写作与去 AI 味** | 写土豆姐风格中/英文 X 推文、工具分享、反共识短评、Demo 晒货、互动回复，彻底洗掉 AI 腔 | [`x-voice-playbook.md`](./skills/poteto-distilled/references/x-voice-playbook.md) + [`unslop-and-writing-rules.md`](./skills/poteto-distilled/references/unslop-and-writing-rules.md)<br>（N=250 量化语言指纹 + 6 推文原型 + 中英去翻译腔对照 + 27 条去味规则） |
 | **模式 C：Harness 与 Agent 管理** | 设计验证闭环 CLI + Feature Map、精简 `AGENTS.md`、按 TRM 调速管多 Bot、跑去观察者效应 Skill 盲测 | [`harness-and-management.md`](./skills/poteto-distilled/references/harness-and-management.md)<br>（7 层反金字塔 + 五级信任阶梯 + 格鲁夫管理课） |
 | **模式 D：每日增量自进化** | 每天定时只抓 `@poteto` X 新动态、`pstack` 新提交与 `poteto.fyi` 增量，高信号合并/覆盖，防膨胀迭代 | [`evolution-protocol.md`](./skills/poteto-distilled/references/evolution-protocol.md)<br>（游标去重 + 合并覆盖规则 + 160 行体积红线） |
+
+---
+
+## 配套技能（与本技能并存，互不依赖）
+
+| 技能 | 解决什么 | 入口 |
+|---|---|---|
+| [`slop-code-cleanup`](./skills/slop-code-cleanup/SKILL.md) | 清理 AI 生成的垃圾代码：死代码、调试残留、复述注释、防御式兜底、过度抽象、重复实现、过期兼容层、未用依赖、臃肿规则文件。先量化基线，再按 T0 到 T3 风险分级逐批清理，每批单独可回滚，交付前后对照表与真实命令输出；测试与公共 API 默认只读 | `skills/slop-code-cleanup/` |
+| [`code-review`](./skills/code-review/SKILL.md) | 审查 PR / 分支 diff / 未提交改动：先核对基线、成文规则与改动意图再读 diff，按正确性、接口契约、错误路径、并发生命周期、安全、测试强度排优先级，结论分 P0 到 P3 四级，每条带「缺陷 · 位置 · 影响 · 证据」 | `skills/code-review/` |
+
+两者与 poteto-distilled 同一套纪律：结论必须附真实证据，能被 lint / 类型 / 测试卡死的事不写成文字嘱咐。评审中发现的 slop 类问题由 `code-review` 归并成一条清单，交给 `slop-code-cleanup` 出完整分级报告。
 
 ---
 
@@ -101,14 +112,26 @@ poteto-distilled/
 ├── LICENSE
 ├── CHANGELOG.md
 ├── skills/
-│   └── poteto-distilled/
-│       ├── SKILL.md                           # 精简主入口（<=160 行，4 模式路由）
+│   ├── poteto-distilled/
+│   │   ├── SKILL.md                           # 精简主入口（<=160 行，4 模式路由）
+│   │   └── references/
+│   │       ├── prompt-patterns.md             # 12 大提示词模板 + 24 原则 + 39 术语 + 14 坑
+│   │       ├── x-voice-playbook.md            # N=250 X 语感量化指纹 + 6 原型 + 中英迁移
+│   │       ├── unslop-and-writing-rules.md    # unslop 去 AI 味 + technical-writing + /bro
+│   │       ├── harness-and-management.md      # 7 层反金字塔 + 信任阶梯 + 格鲁夫管理 + 盲测
+│   │       └── evolution-protocol.md          # 每日增量抓取与防膨胀自进化协议
+│   ├── slop-code-cleanup/
+│   │   ├── SKILL.md                           # 精简主入口（六条原则 + T0 到 T3 分级 + 六步工作流 + 报告格式）
+│   │   └── references/
+│   │       ├── inventory-toolbox.md           # 分语言工具表 + 零引用复核 + 误报热点
+│   │       ├── slop-catalog.md                # 12 类 slop 的识别、改法、证据与反例
+│   │       └── no-prose-rules-audit.md        # AGENTS.md 等规则文件去散文流程
+│   └── code-review/
+│       ├── SKILL.md                           # 精简主入口（开工三步 + P0 到 P3 分级 + 报告格式）
 │       └── references/
-│           ├── prompt-patterns.md             # 12 大提示词模板 + 24 原则 + 40 术语 + 14 坑
-│           ├── x-voice-playbook.md            # N=250 X 语感量化指纹 + 6 原型 + 中英迁移
-│           ├── unslop-and-writing-rules.md    # unslop 去 AI 味 + technical-writing + /bro
-│           ├── harness-and-management.md      # 7 层反金字塔 + 信任阶梯 + 格鲁夫管理 + 盲测
-│           └── evolution-protocol.md          # 每日增量抓取与防膨胀自进化协议
+│           └── review-checklist.md            # 逐项查法、证据要求、常见误判
+├── scripts/
+│   └── check_skills.py                        # 技能结构自检（frontmatter、引用路径、160 行红线、破折号）
 └── bot/
     ├── SOUL.md                                # 土豆姐 Orca Bot 灵魂设定模板
     ├── daily-evolution-prompt.md              # 每日定时进化任务的完整执行 Prompt

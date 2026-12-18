@@ -58,6 +58,8 @@
    - 新 X 风格特征/范例 → 更新 `references/x-voice-playbook.md`
    - 新写作/去味规则 → 更新 `references/unslop-and-writing-rules.md`
    - 新 `pstack` 技能/Harness/管理法 → 更新 `references/harness-and-management.md`
+   - 新 slop 模式 / 清理经验 → 更新 `../slop-code-cleanup/references/`（`slop-catalog.md`、`inventory-toolbox.md`）
+   - 新评审经验 / 误判案例 → 更新 `../code-review/references/review-checklist.md`
 3. **覆盖而非堆积**：若 Lauren 改变了旧立场，**原地修订旧条款并标注日期**，不要把新旧两套矛盾规则并排留着。
 4. **死守 `SKILL.md` 体积红线**：主文件 `SKILL.md` 严格控制在 **160 行以内**；除非出现全新一级触发场景或模式，否则不改 `SKILL.md`。
 5. **记录变更日志**：每次真实改动 Skill 后，在 `CHANGELOG.md` 写 1–3 行日期摘要（含原帖链接）；并更新 `evolution-state.json` 游标。
