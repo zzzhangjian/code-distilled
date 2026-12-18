@@ -58,8 +58,8 @@
    - 新 X 风格特征/范例 → 更新 `references/x-voice-playbook.md`
    - 新写作/去味规则 → 更新 `references/unslop-and-writing-rules.md`
    - 新 `pstack` 技能/Harness/管理法 → 更新 `references/harness-and-management.md`
-   - 新 slop 模式 / 清理经验 → 更新 `../slop-code-cleanup/references/`（`slop-catalog.md`、`inventory-toolbox.md`）
-   - 新评审经验 / 误判案例 → 更新 `../code-review/references/review-checklist.md`
+   - 新 slop 模式 / 清理经验 → 若已安装 `slop-code-cleanup`，更新其 `references/`（`slop-catalog.md`、`inventory-toolbox.md`、`no-prose-rules-audit.md`）；未安装则只记入增量日志
+   - 新评审经验 / 误判案例 → 若已安装 `code-review`，更新其 `references/review-checklist.md`；未安装则只记入增量日志
 3. **覆盖而非堆积**：若 Lauren 改变了旧立场，**原地修订旧条款并标注日期**，不要把新旧两套矛盾规则并排留着。
 4. **死守 `SKILL.md` 体积红线**：主文件 `SKILL.md` 严格控制在 **160 行以内**；除非出现全新一级触发场景或模式，否则不改 `SKILL.md`。
 5. **记录变更日志**：每次真实改动 Skill 后，在 `CHANGELOG.md` 写 1–3 行日期摘要（含原帖链接）；并更新 `evolution-state.json` 游标。
@@ -68,7 +68,7 @@
 
 ## 五、进化后验证与汇报
 
-- **结构自检**：确认 `SKILL.md` YAML frontmatter 合法、所有 `references/*.md` 路径存在、无新增 `unslop` 禁用词与破折号 `—`。
+- **结构自检**：在仓库根目录运行 `python3 scripts/check_skills.py`（YAML frontmatter、`references/*.md` 路径、160 行红线、破折号；脚本不在时退回人工逐项检查），再人工确认无新增 `unslop` 禁用词。
 - **简明汇报**：
   - 若有实质进化：输出「今日新增信源数 → 入选高信号条数 → 修改了哪些文件与具体改动（附原帖链接）」。
   - 若无高信号增量：一句「今日巡检完成，无值得改动 Skill 的高信号新增，已更新游标」即可，绝不为了交差硬改文件。
